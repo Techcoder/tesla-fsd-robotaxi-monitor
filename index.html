@@ -98,6 +98,7 @@
   .badge.limited { background: #ff9800; color: #000; }
   .badge.coming { background: #9c27b0; color: #fff; }
   .badge.supervised { background: #607d8b; color: #fff; }
+  .badge.unsupervised { background: #00c853; color: #000; }
   table {
     width: 100%;
     border-collapse: collapse;
@@ -113,9 +114,7 @@
   }
   th { background: #252f3f; color: var(--accent); }
   tr:hover { background: #252f3f; }
-  .filter {
-    margin-bottom: 1rem;
-  }
+  .filter { margin-bottom: 1rem; }
   .filter input, .filter select {
     background: var(--card);
     border: 1px solid #2a3544;
@@ -132,13 +131,14 @@
     padding: 1rem;
   }
   .note { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+  .fleet-box { background: #252f3f; padding: 0.75rem; border-radius: 8px; margin-top: 0.75rem; font-size: 0.9rem; }
 </style>
 </head>
 <body>
 <header>
   <h1>Tesla FSD & Robotaxi Monitor</h1>
-  <p class="subtitle">Track approvals, rollouts, and operational status worldwide</p>
-  <p class="updated">Data current as of 24 December 2026 • Sources: Tesla, regulators, independent trackers</p>
+  <p class="subtitle">Track approvals, rollouts, unsupervised status, and fleet numbers</p>
+  <p class="updated">Data current as of 27 December 2026 • Sources: TxDMV registry, Tesla, independent trackers</p>
 </header>
 
 <nav>
@@ -152,16 +152,16 @@
 <section id="overview" class="active">
   <div class="stats">
     <div class="stat-card">
-      <h3>25+</h3>
-      <p>Countries with FSD available or approved</p>
-    </div>
-    <div class="stat-card">
-      <h3>9</h3>
-      <p>Robotaxi cities operational (8 unsupervised)</p>
+      <h3>8</h3>
+      <p>Unsupervised Robotaxi cities</p>
     </div>
     <div class="stat-card">
       <h3>2,862</h3>
-      <p>Robotaxis registered in Texas</p>
+      <p>TX registered (2,128 Cybercab + 734 Model Y)</p>
+    </div>
+    <div class="stat-card">
+      <h3>3</h3>
+      <p>Cities with public Cybercab rides</p>
     </div>
     <div class="stat-card">
       <h3>Jan 2027</h3>
@@ -184,15 +184,18 @@
     </div>
     <div class="card">
       <h4>Robotaxi</h4>
-      <p>Unsupervised ride-hailing service using FSD software. Currently US-only.</p>
+      <p>Ride-hailing. Unsupervised = no safety driver in the vehicle.</p>
       <div style="margin-top:0.75rem;">
-        <span class="badge live">Unsupervised</span> 5 TX cities + 3 FL cities
+        <span class="badge unsupervised">Unsupervised</span> 5 TX + 3 FL cities
       </div>
       <div>
         <span class="badge supervised">Supervised</span> SF Bay Area (CA)
       </div>
-      <div>
-        <span class="badge coming">Coming</span> Las Vegas, Phoenix, Jacksonville
+      <div class="fleet-box">
+        <strong>Texas registry (public):</strong> 2,862 total<br>
+        • 2,128 Cybercab<br>
+        • 734 Model Y<br>
+        <span class="note">Registration ≠ all vehicles in active service at once. Cybercab public rides in Austin, Dallas, Miami.</span>
       </div>
     </div>
   </div>
@@ -213,7 +216,11 @@
 </section>
 
 <section id="robotaxi">
-  <h2 style="margin-bottom:1rem;">Robotaxi Operational Cities</h2>
+  <h2 style="margin-bottom:1rem;">Robotaxi Operational Status</h2>
+  <div class="fleet-box" style="margin-bottom:1rem;">
+    <strong>Fleet snapshot (Texas DMV registry, 27 Dec 2026):</strong> 2,862 vehicles authorized — 2,128 Cybercab + 734 Model Y.<br>
+    Public Cybercab rides confirmed in Austin, Dallas, and Miami. Florida has additional Cybercabs registered (earlier reports ~215).
+  </div>
   <table>
     <thead>
       <tr>
@@ -221,17 +228,16 @@
         <th>State</th>
         <th>Status</th>
         <th>Service Area</th>
-        <th>Notes</th>
+        <th>Vehicles / Notes</th>
       </tr>
     </thead>
     <tbody id="robotaxi-table"></tbody>
   </table>
-  <p class="note" style="margin-top:1rem;">Fleet: ~2,862 registered in Texas (incl. 2,000+ Cybercabs). Cybercab public rides in Austin, Dallas, Miami.</p>
 </section>
 
 <section id="us-states">
   <h2 style="margin-bottom:1rem;">US States Breakdown</h2>
-  <p style="margin-bottom:1rem; color:var(--muted);">FSD (Supervised) is available nationwide. Robotaxi requires state-level permits and city launches.</p>
+  <p style="margin-bottom:1rem; color:var(--muted);">FSD (Supervised) is available nationwide. Robotaxi unsupervised status and fleet numbers below.</p>
   <div class="filter">
     <input type="text" id="state-search" placeholder="Search states..." onkeyup="filterStates()">
   </div>
@@ -240,6 +246,10 @@
 
 <section id="news">
   <div class="card" style="margin-bottom:1rem;">
+    <h4>23–27 Dec 2026</h4>
+    <p>Texas registry reached 2,862 (2,128 Cybercab + 734 Model Y) after large Cybercab additions. Public Cybercab rides live in Austin, Dallas, Miami.</p>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
     <h4>22 Dec 2026</h4>
     <p><span class="badge live">Germany</span> Approved Tesla Assisted Driving. Rollout started. Switzerland also approved and rolling out (21 Dec).</p>
   </div>
@@ -247,22 +257,14 @@
     <h4>15 Dec 2026</h4>
     <p><span class="badge live">EU Vote</span> Member states voted in favor of EU-wide approval (22 yes, 0 no, 1 abstain). Formal Commission adoption expected January 2027.</p>
   </div>
-  <div class="card" style="margin-bottom:1rem;">
-    <h4>Dec 2026</h4>
-    <p><span class="badge rolling">South America</span> FSD announced for Argentina, Chile, Colombia, Uruguay.</p>
-  </div>
-  <div class="card" style="margin-bottom:1rem;">
-    <h4>Dec 10, 2026</h4>
-    <p><span class="badge live">Miami</span> Public Cybercab rides launched — first outside Texas.</p>
-  </div>
   <div class="card">
     <h4>Ongoing</h4>
-    <p>Texas fleet continues rapid growth. Highway operations announced as coming. UK expected early 2027 per Elon Musk.</p>
+    <p>8 unsupervised cities. Highway operations announced as coming. UK expected early 2027.</p>
   </div>
 </section>
 
 <footer>
-  Independent monitoring dashboard. Always verify with official Tesla and regulatory sources. Statuses change frequently.
+  Independent monitoring dashboard. Always verify with official Tesla, TxDMV, and regulatory sources. Statuses and fleet counts change frequently. Registered ≠ active in-service count.
 </footer>
 
 <script>
@@ -303,24 +305,24 @@ const fsdData = [
 ];
 
 const robotaxiData = [
-  { city: "Austin", state: "TX", status: "Unsupervised", area: "~694 sq mi", notes: "First city; Cybercab active" },
-  { city: "Dallas", state: "TX", status: "Unsupervised", area: "~151 sq mi", notes: "Cybercab active" },
-  { city: "Fort Worth", state: "TX", status: "Unsupervised", area: "~144 sq mi", notes: "Since Nov 2026" },
-  { city: "Houston", state: "TX", status: "Unsupervised", area: "~247 sq mi", notes: "Since Apr 2026" },
-  { city: "San Antonio", state: "TX", status: "Unsupervised", area: "~273 sq mi", notes: "Since Nov 2026" },
-  { city: "Miami", state: "FL", status: "Unsupervised", area: "~126 sq mi", notes: "Cybercab since Dec 10" },
-  { city: "Orlando", state: "FL", status: "Unsupervised", area: "~27 sq mi", notes: "Since Jul 2026" },
-  { city: "Tampa", state: "FL", status: "Unsupervised", area: "~24 sq mi", notes: "Since Jul 2026" },
-  { city: "SF Bay Area", state: "CA", status: "Supervised", area: "~862 sq mi", notes: "Safety driver required" },
-  { city: "Las Vegas", state: "NV", status: "Coming", area: "—", notes: "Approved up to 5,000 vehicles" },
-  { city: "Phoenix", state: "AZ", status: "Coming", area: "—", notes: "Named as next" },
-  { city: "Jacksonville", state: "FL", status: "Coming", area: "—", notes: "Named as next" }
+  { city: "Austin", state: "TX", status: "Unsupervised", area: "~694 sq mi", notes: "Cybercab + Model Y. Public Cybercab rides. Tracker: ~1,373 Cybercab + 198 Model Y (Tesla lookup)." },
+  { city: "Dallas", state: "TX", status: "Unsupervised", area: "~151 sq mi", notes: "Cybercab + Model Y. Public Cybercab rides. Tracker: ~683 Cybercab + 12 Model Y (Dallas + Fort Worth)." },
+  { city: "Fort Worth", state: "TX", status: "Unsupervised", area: "~144 sq mi", notes: "Unsupervised Model Y. Shares DFW metro with Dallas." },
+  { city: "Houston", state: "TX", status: "Unsupervised", area: "~247 sq mi", notes: "Unsupervised Model Y. Tracker ~178 Model Y." },
+  { city: "San Antonio", state: "TX", status: "Unsupervised", area: "~273 sq mi", notes: "Unsupervised Model Y. Tracker ~110 Model Y." },
+  { city: "Miami", state: "FL", status: "Unsupervised", area: "~126 sq mi", notes: "Cybercab + Model Y. Public Cybercab rides since Dec 10. Tracker ~537 Cybercab." },
+  { city: "Orlando", state: "FL", status: "Unsupervised", area: "~27 sq mi", notes: "Unsupervised Model Y." },
+  { city: "Tampa", state: "FL", status: "Unsupervised", area: "~24 sq mi", notes: "Unsupervised Model Y." },
+  { city: "SF Bay Area", state: "CA", status: "Supervised", area: "~862 sq mi", notes: "Safety driver required. Model Y only. Supervised operation." },
+  { city: "Las Vegas", state: "NV", status: "Coming", area: "—", notes: "Approved up to 5,000 vehicles." },
+  { city: "Phoenix", state: "AZ", status: "Coming", area: "—", notes: "Named as next." },
+  { city: "Jacksonville", state: "FL", status: "Coming", area: "—", notes: "Named as next." }
 ];
 
 const usStates = [
-  { state: "Texas", fsd: "Live", robotaxi: "Active (5 cities, large fleet)", notes: "Primary Robotaxi market. 2,862+ registered vehicles." },
-  { state: "Florida", fsd: "Live", robotaxi: "Active (3 cities)", notes: "Miami, Orlando, Tampa unsupervised. Cybercab in Miami." },
-  { state: "California", fsd: "Live", robotaxi: "Supervised only (Bay Area)", notes: "Testing with safety driver. Applied for driverless permit." },
+  { state: "Texas", fsd: "Live", robotaxi: "Unsupervised (5 cities)", notes: "2,862 registered (2,128 Cybercab + 734 Model Y). Primary market. Cybercab rides in Austin & Dallas." },
+  { state: "Florida", fsd: "Live", robotaxi: "Unsupervised (3 cities)", notes: "Miami (Cybercab + Model Y), Orlando, Tampa. Additional Cybercabs registered." },
+  { state: "California", fsd: "Live", robotaxi: "Supervised only (Bay Area)", notes: "Safety driver required. No driverless permit yet." },
   { state: "Nevada", fsd: "Live", robotaxi: "Approved / Coming", notes: "Approved for up to 5,000 vehicles in Clark County (Las Vegas)." },
   { state: "Arizona", fsd: "Live", robotaxi: "Permit held / Coming", notes: "TNC permit. Named as next market (Phoenix)." },
   { state: "All other states", fsd: "Live", robotaxi: "Not launched", notes: "FSD Supervised available. Robotaxi requires local permits and Tesla launch." }
@@ -358,15 +360,19 @@ function filterFSD() {
 
 function renderRobotaxi() {
   const tbody = document.getElementById('robotaxi-table');
-  tbody.innerHTML = robotaxiData.map(item => `
+  tbody.innerHTML = robotaxiData.map(item => {
+    let badgeClass = 'coming';
+    if (item.status === 'Unsupervised') badgeClass = 'unsupervised';
+    else if (item.status === 'Supervised') badgeClass = 'supervised';
+    return `
     <tr>
       <td>${item.city}</td>
       <td>${item.state}</td>
-      <td><span class="badge ${item.status.toLowerCase().includes('unsupervised') ? 'live' : item.status.toLowerCase().includes('supervised') ? 'supervised' : 'coming'}">${item.status}</span></td>
+      <td><span class="badge ${badgeClass}">${item.status}</span></td>
       <td>${item.area}</td>
       <td>${item.notes}</td>
-    </tr>
-  `).join('');
+    </tr>`;
+  }).join('');
 }
 
 function renderStates(data) {
@@ -375,7 +381,7 @@ function renderStates(data) {
     <div class="card">
       <h4>${item.state}</h4>
       <div><span class="badge live">FSD: ${item.fsd}</span></div>
-      <div style="margin-top:0.4rem;"><span class="badge ${item.robotaxi.includes('Active') ? 'live' : item.robotaxi.includes('Coming') || item.robotaxi.includes('Approved') ? 'coming' : 'pending'}">Robotaxi: ${item.robotaxi}</span></div>
+      <div style="margin-top:0.4rem;"><span class="badge ${item.robotaxi.includes('Unsupervised') ? 'unsupervised' : item.robotaxi.includes('Supervised') ? 'supervised' : item.robotaxi.includes('Coming') || item.robotaxi.includes('Approved') ? 'coming' : 'pending'}">Robotaxi: ${item.robotaxi}</span></div>
       <p style="margin-top:0.6rem; font-size:0.9rem;">${item.notes}</p>
     </div>
   `).join('');
