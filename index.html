@@ -1,1 +1,398 @@
-PLACEHOLDER_WILL_REPLACE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla FSD & Robotaxi Monitor</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #1a2332;
+    --accent: #e31937;
+    --green: #00c853;
+    --yellow: #ffd600;
+    --blue: #2196f3;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 1rem;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #1a2332, #0f1419);
+    border-radius: 12px;
+    border: 1px solid #2a3544;
+  }
+  h1 { font-size: 1.8rem; color: var(--accent); margin-bottom: 0.5rem; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; }
+  .updated { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+  nav {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  nav button {
+    background: var(--card);
+    border: 1px solid #2a3544;
+    color: var(--text);
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  nav button.active, nav button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  section { display: none; }
+  section.active { display: block; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--card);
+    padding: 1.2rem;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid #2a3544;
+  }
+  .stat-card h3 { font-size: 1.8rem; color: var(--green); }
+  .stat-card p { color: var(--muted); font-size: 0.85rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid #2a3544;
+  }
+  .card h4 { margin-bottom: 0.5rem; }
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .badge.live { background: var(--green); color: #000; }
+  .badge.rolling { background: var(--yellow); color: #000; }
+  .badge.pending { background: var(--blue); color: #fff; }
+  .badge.limited { background: #ff9800; color: #000; }
+  .badge.coming { background: #9c27b0; color: #fff; }
+  .badge.supervised { background: #607d8b; color: #fff; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #2a3544;
+  }
+  th { background: #252f3f; color: var(--accent); }
+  tr:hover { background: #252f3f; }
+  .filter {
+    margin-bottom: 1rem;
+  }
+  .filter input, .filter select {
+    background: var(--card);
+    border: 1px solid #2a3544;
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    margin-right: 0.5rem;
+  }
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 1rem;
+  }
+  .note { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tesla FSD & Robotaxi Monitor</h1>
+  <p class="subtitle">Track approvals, rollouts, and operational status worldwide</p>
+  <p class="updated">Data current as of 24 December 2026 • Sources: Tesla, regulators, independent trackers</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('overview')">Overview</button>
+  <button onclick="showSection('fsd-countries')">FSD Countries</button>
+  <button onclick="showSection('robotaxi')">Robotaxi</button>
+  <button onclick="showSection('us-states')">US States</button>
+  <button onclick="showSection('news')">Recent Updates</button>
+</nav>
+
+<section id="overview" class="active">
+  <div class="stats">
+    <div class="stat-card">
+      <h3>25+</h3>
+      <p>Countries with FSD available or approved</p>
+    </div>
+    <div class="stat-card">
+      <h3>9</h3>
+      <p>Robotaxi cities operational (8 unsupervised)</p>
+    </div>
+    <div class="stat-card">
+      <h3>2,862</h3>
+      <p>Robotaxis registered in Texas</p>
+    </div>
+    <div class="stat-card">
+      <h3>Jan 2027</h3>
+      <p>Expected EU-wide FSD formal adoption</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h4>FSD (Supervised)</h4>
+      <p>Also called Tesla Assisted Driving in Europe. Hands-on, driver-supervised Level 2 system.</p>
+      <div style="margin-top:0.75rem;">
+        <span class="badge live">Live</span> USA, Canada, Mexico, AU, NZ, many EU countries
+      </div>
+      <div>
+        <span class="badge rolling">Rolling</span> Germany, Switzerland, South America
+      </div>
+      <div>
+        <span class="badge pending">Pending</span> UK, rest of EU (post-Jan), Japan, full China
+      </div>
+    </div>
+    <div class="card">
+      <h4>Robotaxi</h4>
+      <p>Unsupervised ride-hailing service using FSD software. Currently US-only.</p>
+      <div style="margin-top:0.75rem;">
+        <span class="badge live">Unsupervised</span> 5 TX cities + 3 FL cities
+      </div>
+      <div>
+        <span class="badge supervised">Supervised</span> SF Bay Area (CA)
+      </div>
+      <div>
+        <span class="badge coming">Coming</span> Las Vegas, Phoenix, Jacksonville
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fsd-countries">
+  <div class="filter">
+    <input type="text" id="fsd-search" placeholder="Search countries..." onkeyup="filterFSD()">
+    <select id="fsd-filter" onchange="filterFSD()">
+      <option value="all">All Status</option>
+      <option value="live">Live / Available</option>
+      <option value="rolling">Rolling Out</option>
+      <option value="limited">Limited</option>
+      <option value="pending">Pending / Upcoming</option>
+    </select>
+  </div>
+  <div class="grid" id="fsd-grid"></div>
+</section>
+
+<section id="robotaxi">
+  <h2 style="margin-bottom:1rem;">Robotaxi Operational Cities</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>City</th>
+        <th>State</th>
+        <th>Status</th>
+        <th>Service Area</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody id="robotaxi-table"></tbody>
+  </table>
+  <p class="note" style="margin-top:1rem;">Fleet: ~2,862 registered in Texas (incl. 2,000+ Cybercabs). Cybercab public rides in Austin, Dallas, Miami.</p>
+</section>
+
+<section id="us-states">
+  <h2 style="margin-bottom:1rem;">US States Breakdown</h2>
+  <p style="margin-bottom:1rem; color:var(--muted);">FSD (Supervised) is available nationwide. Robotaxi requires state-level permits and city launches.</p>
+  <div class="filter">
+    <input type="text" id="state-search" placeholder="Search states..." onkeyup="filterStates()">
+  </div>
+  <div class="grid" id="states-grid"></div>
+</section>
+
+<section id="news">
+  <div class="card" style="margin-bottom:1rem;">
+    <h4>22 Dec 2026</h4>
+    <p><span class="badge live">Germany</span> Approved Tesla Assisted Driving. Rollout started. Switzerland also approved and rolling out (21 Dec).</p>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <h4>15 Dec 2026</h4>
+    <p><span class="badge live">EU Vote</span> Member states voted in favor of EU-wide approval (22 yes, 0 no, 1 abstain). Formal Commission adoption expected January 2027.</p>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <h4>Dec 2026</h4>
+    <p><span class="badge rolling">South America</span> FSD announced for Argentina, Chile, Colombia, Uruguay.</p>
+  </div>
+  <div class="card" style="margin-bottom:1rem;">
+    <h4>Dec 10, 2026</h4>
+    <p><span class="badge live">Miami</span> Public Cybercab rides launched — first outside Texas.</p>
+  </div>
+  <div class="card">
+    <h4>Ongoing</h4>
+    <p>Texas fleet continues rapid growth. Highway operations announced as coming. UK expected early 2027 per Elon Musk.</p>
+  </div>
+</section>
+
+<footer>
+  Independent monitoring dashboard. Always verify with official Tesla and regulatory sources. Statuses change frequently.
+</footer>
+
+<script>
+const fsdData = [
+  { country: "United States", status: "live", region: "North America", notes: "Full supervised FSD, v15 early access on HW4" },
+  { country: "Canada", status: "live", region: "North America", notes: "Available" },
+  { country: "Mexico", status: "live", region: "North America", notes: "Available since Feb 2025" },
+  { country: "Puerto Rico", status: "live", region: "North America", notes: "Available" },
+  { country: "Netherlands", status: "live", region: "Europe", notes: "First EU approval (RDW, 10 Apr 2026). Basis for others." },
+  { country: "Lithuania", status: "live", region: "Europe", notes: "May 2026" },
+  { country: "Estonia", status: "live", region: "Europe", notes: "May 2026" },
+  { country: "Denmark", status: "live", region: "Europe", notes: "Jun 2026" },
+  { country: "Belgium", status: "live", region: "Europe", notes: "Jun 2026" },
+  { country: "Slovenia", status: "live", region: "Europe", notes: "Sep 2026" },
+  { country: "Czechia", status: "live", region: "Europe", notes: "Sep 2026" },
+  { country: "Croatia", status: "live", region: "Europe", notes: "Sep 2026" },
+  { country: "Slovakia", status: "live", region: "Europe", notes: "Oct 2026" },
+  { country: "Latvia", status: "live", region: "Europe", notes: "Oct 2026" },
+  { country: "Finland", status: "live", region: "Europe", notes: "Nov 2026" },
+  { country: "Italy", status: "live", region: "Europe", notes: "Nov 2026" },
+  { country: "Germany", status: "rolling", region: "Europe", notes: "Approved 22 Dec 2026, rollout started" },
+  { country: "Switzerland", status: "rolling", region: "Europe", notes: "Approved 21 Dec 2026, first non-EU" },
+  { country: "Australia", status: "live", region: "Asia-Pacific", notes: "Since Sep 2025, HW4 + HW3 Lite rolling" },
+  { country: "New Zealand", status: "live", region: "Asia-Pacific", notes: "Since Sep 2025" },
+  { country: "South Korea", status: "limited", region: "Asia-Pacific", notes: "Live on US-built cars only; China-built pending" },
+  { country: "China", status: "limited", region: "Asia-Pacific", notes: "Tesla Assisted Driving limited; full v14 pending" },
+  { country: "Argentina", status: "rolling", region: "South America", notes: "Announced Dec 2026" },
+  { country: "Chile", status: "rolling", region: "South America", notes: "Announced Dec 2026" },
+  { country: "Colombia", status: "rolling", region: "South America", notes: "Announced Dec 2026" },
+  { country: "Uruguay", status: "rolling", region: "South America", notes: "Announced Dec 2026" },
+  { country: "United Kingdom", status: "pending", region: "Europe", notes: "Expected early 2027 (Musk: late Feb/early Mar)" },
+  { country: "France", status: "pending", region: "Europe", notes: "Voted yes; waits for Commission adoption" },
+  { country: "Spain", status: "pending", region: "Europe", notes: "Voted yes; waits for Commission adoption" },
+  { country: "Rest of EU", status: "pending", region: "Europe", notes: "Vote passed 15 Dec; formal adoption Jan 2027" },
+  { country: "Japan", status: "pending", region: "Asia-Pacific", notes: "Testing/approval process ongoing" },
+  { country: "Norway", status: "pending", region: "Europe", notes: "Outside EU process" },
+  { country: "Sweden", status: "pending", region: "Europe", notes: "Awaiting full adoption" }
+];
+
+const robotaxiData = [
+  { city: "Austin", state: "TX", status: "Unsupervised", area: "~694 sq mi", notes: "First city; Cybercab active" },
+  { city: "Dallas", state: "TX", status: "Unsupervised", area: "~151 sq mi", notes: "Cybercab active" },
+  { city: "Fort Worth", state: "TX", status: "Unsupervised", area: "~144 sq mi", notes: "Since Nov 2026" },
+  { city: "Houston", state: "TX", status: "Unsupervised", area: "~247 sq mi", notes: "Since Apr 2026" },
+  { city: "San Antonio", state: "TX", status: "Unsupervised", area: "~273 sq mi", notes: "Since Nov 2026" },
+  { city: "Miami", state: "FL", status: "Unsupervised", area: "~126 sq mi", notes: "Cybercab since Dec 10" },
+  { city: "Orlando", state: "FL", status: "Unsupervised", area: "~27 sq mi", notes: "Since Jul 2026" },
+  { city: "Tampa", state: "FL", status: "Unsupervised", area: "~24 sq mi", notes: "Since Jul 2026" },
+  { city: "SF Bay Area", state: "CA", status: "Supervised", area: "~862 sq mi", notes: "Safety driver required" },
+  { city: "Las Vegas", state: "NV", status: "Coming", area: "—", notes: "Approved up to 5,000 vehicles" },
+  { city: "Phoenix", state: "AZ", status: "Coming", area: "—", notes: "Named as next" },
+  { city: "Jacksonville", state: "FL", status: "Coming", area: "—", notes: "Named as next" }
+];
+
+const usStates = [
+  { state: "Texas", fsd: "Live", robotaxi: "Active (5 cities, large fleet)", notes: "Primary Robotaxi market. 2,862+ registered vehicles." },
+  { state: "Florida", fsd: "Live", robotaxi: "Active (3 cities)", notes: "Miami, Orlando, Tampa unsupervised. Cybercab in Miami." },
+  { state: "California", fsd: "Live", robotaxi: "Supervised only (Bay Area)", notes: "Testing with safety driver. Applied for driverless permit." },
+  { state: "Nevada", fsd: "Live", robotaxi: "Approved / Coming", notes: "Approved for up to 5,000 vehicles in Clark County (Las Vegas)." },
+  { state: "Arizona", fsd: "Live", robotaxi: "Permit held / Coming", notes: "TNC permit. Named as next market (Phoenix)." },
+  { state: "All other states", fsd: "Live", robotaxi: "Not launched", notes: "FSD Supervised available. Robotaxi requires local permits and Tesla launch." }
+];
+
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function renderFSD(data) {
+  const grid = document.getElementById('fsd-grid');
+  grid.innerHTML = data.map(item => `
+    <div class="card">
+      <h4>${item.country}</h4>
+      <span class="badge ${item.status}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span>
+      <p style="margin-top:0.5rem; font-size:0.85rem; color:var(--muted);">${item.region}</p>
+      <p style="margin-top:0.4rem;">${item.notes}</p>
+    </div>
+  `).join('');
+}
+
+function filterFSD() {
+  const search = document.getElementById('fsd-search').value.toLowerCase();
+  const filter = document.getElementById('fsd-filter').value;
+  const filtered = fsdData.filter(item => {
+    const matchSearch = item.country.toLowerCase().includes(search) || item.notes.toLowerCase().includes(search);
+    const matchFilter = filter === 'all' || item.status === filter;
+    return matchSearch && matchFilter;
+  });
+  renderFSD(filtered);
+}
+
+function renderRobotaxi() {
+  const tbody = document.getElementById('robotaxi-table');
+  tbody.innerHTML = robotaxiData.map(item => `
+    <tr>
+      <td>${item.city}</td>
+      <td>${item.state}</td>
+      <td><span class="badge ${item.status.toLowerCase().includes('unsupervised') ? 'live' : item.status.toLowerCase().includes('supervised') ? 'supervised' : 'coming'}">${item.status}</span></td>
+      <td>${item.area}</td>
+      <td>${item.notes}</td>
+    </tr>
+  `).join('');
+}
+
+function renderStates(data) {
+  const grid = document.getElementById('states-grid');
+  grid.innerHTML = data.map(item => `
+    <div class="card">
+      <h4>${item.state}</h4>
+      <div><span class="badge live">FSD: ${item.fsd}</span></div>
+      <div style="margin-top:0.4rem;"><span class="badge ${item.robotaxi.includes('Active') ? 'live' : item.robotaxi.includes('Coming') || item.robotaxi.includes('Approved') ? 'coming' : 'pending'}">Robotaxi: ${item.robotaxi}</span></div>
+      <p style="margin-top:0.6rem; font-size:0.9rem;">${item.notes}</p>
+    </div>
+  `).join('');
+}
+
+function filterStates() {
+  const search = document.getElementById('state-search').value.toLowerCase();
+  const filtered = usStates.filter(item => 
+    item.state.toLowerCase().includes(search) || item.notes.toLowerCase().includes(search)
+  );
+  renderStates(filtered);
+}
+
+// Initial render
+renderFSD(fsdData);
+renderRobotaxi();
+renderStates(usStates);
+</script>
+</body>
+</html>
